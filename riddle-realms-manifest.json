@@ -1,0 +1,19 @@
+{
+  "name": "Riddle Realms \u2014 100 Riddle Escape",
+  "short_name": "Riddle Realms",
+  "description": "Solve 100 riddles, escape themed rooms, and beat the clock.",
+  "start_url": "/LearnSpark-Next/escape_room_riddle_realms_100.html",
+  "scope": "/LearnSpark-Next/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b15",
+  "theme_color": "#111b31",
+  "icons": [
+    {
+      "src": "/LearnSpark-Next/riddle-realms-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
