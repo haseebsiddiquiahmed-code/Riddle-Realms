@@ -1,79 +1,614 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escape Room — 100 Riddle Realms</title>
-<link rel="icon" type="image/png" sizes="512x512" href="riddle-realms-icon.png">
-<link rel="apple-touch-icon" href="riddle-realms-icon.png">
-<link rel="manifest" href="riddle-realms-manifest.json">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riddle Realms — 100 Riddle Escape</title>
+
+<link rel="icon" type="image/png" href="/Riddle-Realms/riddle-realms-icon.png">
+<link rel="apple-touch-icon" href="/Riddle-Realms/riddle-realms-icon.png">
+<link rel="manifest" href="/Riddle-Realms/riddle-realms-manifest.json">
+
 <meta name="theme-color" content="#111b31">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Riddle Realms">
 
 <style>
-:root{--a:#344d78;--b:#111b31;--glow:#9ed8ff;--gold:#f4ce7a;--text:#eef4ff}
-*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#070b15;min-height:100vh}
-header{text-align:center;padding:24px 14px 14px}header .eyebrow{letter-spacing:.22em;color:var(--gold);font-size:.75rem;font-weight:800}h1{margin:5px;font-size:clamp(1.8rem,5vw,3.1rem)}header p{margin:6px auto;color:#aebbd3;max-width:700px}
-main{max-width:1120px;margin:auto;padding:12px 16px 32px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:16px}
-.scene{height:540px;position:relative;overflow:hidden;border-radius:22px;border:1px solid #536889;background:linear-gradient(180deg,var(--a),var(--b) 72%);box-shadow:0 22px 65px #0008;isolation:isolate;transition:filter .4s}
-.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,var(--glow),transparent 28%);opacity:.18;z-index:-1}
-.wall{position:absolute;inset:0 0 30%;background:linear-gradient(90deg,#0004,transparent 30%,#fff1 50%,transparent 70%,#0005);border-bottom:7px solid #293751}
-.floor{position:absolute;bottom:0;height:31%;width:100%;background:repeating-linear-gradient(90deg,#101b2d 0 90px,#1b2940 90px 180px);transform:perspective(350px) rotateX(5deg);transform-origin:bottom}
-.portal{position:absolute;left:40%;bottom:26%;width:20%;height:47%;border:10px solid #3d2c26;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#261d24,#4b3a3a,#171a28);box-shadow:inset 0 0 25px #000,0 0 25px var(--glow)}
-.portal:after{content:"";position:absolute;inset:12px;border:2px solid var(--gold);border-radius:50% 50% 0 0;opacity:.7}
-.portal .handle{position:absolute;right:13%;top:55%;width:12px;height:12px;border-radius:50%;background:var(--gold);z-index:2}
-.portal.open{animation:doorOpen 1.1s ease forwards;transform-origin:left center}
-@keyframes doorOpen{0%{transform:perspective(500px) rotateY(0)}100%{transform:perspective(500px) rotateY(-78deg);filter:brightness(1.8)}}
-.pillar{position:absolute;bottom:26%;width:9%;height:45%;background:linear-gradient(90deg,#182338,#66738a,#27344b);border:4px solid #172238;border-radius:8px 8px 0 0}
-.pillar.left{left:15%}.pillar.right{right:15%}
-.orb{position:absolute;top:18%;left:calc(50% - 33px);width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--glow) 20%,#5b7fc4 58%,#19243d 75%);box-shadow:0 0 40px var(--glow);animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-17px) scale(1.05)}}
-.scene-name{position:absolute;top:15px;left:16px;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:#dce8ff;background:#08101dcc;padding:8px 11px;border-radius:9px}
-.riddle-box{position:absolute;left:7%;right:7%;bottom:8%;padding:15px 17px;border:1px solid #8199b755;border-radius:16px;background:#07101de8;backdrop-filter:blur(8px);text-align:center}
-.riddle-box .label{font-size:.72rem;color:var(--gold);letter-spacing:.18em;font-weight:800}
-#riddle{font-size:clamp(1.02rem,2vw,1.35rem);font-weight:650;margin:9px 0 12px}
-.answer-row{display:flex;gap:8px;max-width:520px;margin:auto}.answer-row input{flex:1;min-width:0;border:1px solid #63799d;background:#101b2e;color:white;padding:12px;border-radius:10px;font:inherit}.answer-row button{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(135deg,#f4d68a,#b98a42);font-weight:900;color:#201708}
-.burst{position:absolute;inset:0;pointer-events:none;opacity:0}.scene.escape .burst{animation:burst 1.5s ease-out}@keyframes burst{0%{opacity:0;background:radial-gradient(circle,var(--glow),transparent 0)}35%{opacity:1;background:radial-gradient(circle,var(--glow),transparent 75%)}100%{opacity:0;background:radial-gradient(circle,var(--glow),transparent 100%)}}
-.side{display:flex;flex-direction:column;gap:12px}.card{padding:16px;border:1px solid #2d3d5c;border-radius:16px;background:linear-gradient(145deg,#17233a,#101827)}.card h2{margin:0 0 12px;color:var(--gold);font-size:.95rem;letter-spacing:.08em}.stat{display:flex;justify-content:space-between;color:#aebbd3;margin:7px 0;font-size:.92rem}.stat strong{color:#fff;font-variant-numeric:tabular-nums}.progress{height:8px;background:#26334a;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:1%;background:linear-gradient(90deg,#69d6bd,#f4ce7a);transition:width .3s}.message{min-height:56px;color:#d9e5f7;font-size:.9rem}.message.good{color:#83e4b2}.message.bad{color:#ff9b9b}.btn{width:100%;margin-top:8px;padding:10px;border-radius:10px;background:#263650;color:#f2f6ff;border:1px solid #4c6384;font:inherit;font-weight:750;cursor:pointer}.btn.gold{background:linear-gradient(135deg,#f4d68a,#b98a42);color:#201708;border:0}.leaderboard{padding-left:20px;color:#c7d3e8;font-size:.85rem;margin:0}.leaderboard li{margin:4px 0}
-.modal{display:none;position:fixed;inset:0;z-index:9;background:#020611dc;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(460px,100%);background:#17233a;border:1px solid #61799d;border-radius:20px;padding:24px;text-align:center;box-shadow:0 30px 80px #0009}.dialog h2{color:var(--gold);margin:0 0 8px}.dialog p{color:#b7c5dc}.dialog input{width:100%;padding:12px;border-radius:10px;border:1px solid #63799d;background:#0c1627;color:white;font:inherit}
-@media(max-width:850px){main{grid-template-columns:1fr}.scene{height:560px}.side{display:grid;grid-template-columns:1fr 1fr}.card:nth-child(3){grid-column:span 2}}
-@media(max-width:520px){.scene{height:580px}.portal{width:26%;left:37%}.riddle-box{left:4%;right:4%;bottom:5%;padding:13px}.answer-row{flex-direction:column}.side{display:flex}}
-</style></head><body>
-<header><div class="eyebrow">100 ROOMS • 100 RIDDLES • ONE ESCAPE</div><h1>RIDDLE REALMS</h1><p>Every door leads to a new room. Solve its riddle to escape—beat the clock for a bigger score.</p></header>
+:root {
+  --a:#344d78;
+  --b:#111b31;
+  --glow:#9ed8ff;
+  --gold:#f4ce7a;
+  --text:#eef4ff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  color:var(--text);
+  font-family:system-ui,sans-serif;
+  background:#070b15;
+  min-height:100vh;
+}
+header {text-align:center;padding:24px 14px 14px}
+.eyebrow {letter-spacing:.22em;color:var(--gold);font-size:.75rem;font-weight:800}
+h1 {margin:5px;font-size:clamp(1.8rem,5vw,3.1rem)}
+header p {color:#aebbd3}
+main {
+  max-width:1120px;
+  margin:auto;
+  padding:12px 16px 32px;
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);
+  gap:16px;
+}
+.scene {
+  height:540px;
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid #536889;
+  background:linear-gradient(180deg,var(--a),var(--b) 72%);
+  box-shadow:0 22px 65px #0008;
+  transition:background .5s;
+}
+.wall {
+  position:absolute;
+  inset:0 0 30%;
+  background:linear-gradient(90deg,#0004,transparent 30%,#fff1 50%,transparent 70%,#0005);
+  border-bottom:7px solid #293751;
+}
+.floor {
+  position:absolute;
+  bottom:0;
+  height:31%;
+  width:100%;
+  background:repeating-linear-gradient(90deg,#101b2d 0 90px,#1b2940 90px 180px);
+  transform:perspective(350px) rotateX(5deg);
+  transform-origin:bottom;
+}
+.portal {
+  position:absolute;
+  left:40%;
+  bottom:26%;
+  width:20%;
+  height:47%;
+  border:10px solid #3d2c26;
+  border-bottom:0;
+  border-radius:50% 50% 0 0;
+  background:linear-gradient(90deg,#261d24,#4b3a3a,#171a28);
+  box-shadow:inset 0 0 25px #000,0 0 25px var(--glow);
+}
+.portal:after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:2px solid var(--gold);
+  border-radius:50% 50% 0 0;
+  opacity:.7;
+}
+.handle {
+  position:absolute;
+  right:13%;
+  top:55%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.portal.open {
+  animation:doorOpen 1.1s ease forwards;
+  transform-origin:left center;
+}
+@keyframes doorOpen {
+  to {transform:perspective(500px) rotateY(-78deg);filter:brightness(1.8)}
+}
+.pillar {
+  position:absolute;
+  bottom:26%;
+  width:9%;
+  height:45%;
+  background:linear-gradient(90deg,#182338,#66738a,#27344b);
+  border:4px solid #172238;
+  border-radius:8px 8px 0 0;
+}
+.pillar.left {left:15%}
+.pillar.right {right:15%}
+.orb {
+  position:absolute;
+  top:18%;
+  left:calc(50% - 33px);
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--glow) 20%,#5b7fc4 58%,#19243d 75%);
+  box-shadow:0 0 40px var(--glow);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float {
+  50% {transform:translateY(-17px) scale(1.05)}
+}
+.scene-name {
+  position:absolute;
+  top:15px;
+  left:16px;
+  font-size:.75rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  background:#08101dcc;
+  padding:8px 11px;
+  border-radius:9px;
+}
+.riddle-box {
+  position:absolute;
+  left:7%;
+  right:7%;
+  bottom:8%;
+  padding:15px 17px;
+  border:1px solid #8199b755;
+  border-radius:16px;
+  background:#07101de8;
+  text-align:center;
+}
+.riddle-box .label {
+  font-size:.72rem;
+  color:var(--gold);
+  letter-spacing:.18em;
+  font-weight:800;
+}
+#riddle {font-size:clamp(1.02rem,2vw,1.35rem);font-weight:650;margin:9px 0 12px}
+.answer-row {display:flex;gap:8px;max-width:520px;margin:auto}
+.answer-row input {
+  flex:1;
+  min-width:0;
+  border:1px solid #63799d;
+  background:#101b2e;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  font:inherit;
+}
+.answer-row button {
+  border:0;
+  border-radius:10px;
+  padding:11px 17px;
+  background:linear-gradient(135deg,#f4d68a,#b98a42);
+  font-weight:900;
+  color:#201708;
+  cursor:pointer;
+}
+.scene.escape {animation:flash 1s ease}
+@keyframes flash {
+  35% {filter:brightness(1.8)}
+  100% {filter:brightness(1)}
+}
+.side {display:flex;flex-direction:column;gap:12px}
+.card {
+  padding:16px;
+  border:1px solid #2d3d5c;
+  border-radius:16px;
+  background:linear-gradient(145deg,#17233a,#101827);
+}
+.card h2 {
+  margin:0 0 12px;
+  color:var(--gold);
+  font-size:.95rem;
+  letter-spacing:.08em;
+}
+.stat {
+  display:flex;
+  justify-content:space-between;
+  color:#aebbd3;
+  margin:7px 0;
+  font-size:.92rem;
+}
+.stat strong {color:white;font-variant-numeric:tabular-nums}
+.progress {height:8px;background:#26334a;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress span {
+  display:block;
+  height:100%;
+  width:1%;
+  background:linear-gradient(90deg,#69d6bd,#f4ce7a);
+  transition:width .3s;
+}
+.message {min-height:56px;color:#d9e5f7;font-size:.9rem}
+.message.good {color:#83e4b2}
+.message.bad {color:#ff9b9b}
+.btn {
+  width:100%;
+  margin-top:8px;
+  padding:10px;
+  border-radius:10px;
+  background:#263650;
+  color:#f2f6ff;
+  border:1px solid #4c6384;
+  font:inherit;
+  font-weight:750;
+  cursor:pointer;
+}
+.btn.gold {background:linear-gradient(135deg,#f4d68a,#b98a42);color:#201708;border:0}
+.leaderboard {padding-left:20px;color:#c7d3e8;font-size:.85rem}
+.leaderboard li {margin:4px 0}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9;
+  background:#020611dc;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal.show {display:flex}
+.dialog {
+  width:min(460px,100%);
+  background:#17233a;
+  border:1px solid #61799d;
+  border-radius:20px;
+  padding:24px;
+  text-align:center;
+}
+.dialog h2 {color:var(--gold)}
+.dialog p {color:#b7c5dc}
+@media(max-width:850px) {
+  main {grid-template-columns:1fr}
+  .scene {height:560px}
+  .side {display:grid;grid-template-columns:1fr 1fr}
+  .card:nth-child(3) {grid-column:span 2}
+}
+@media(max-width:520px) {
+  .scene {height:580px}
+  .portal {width:26%;left:37%}
+  .riddle-box {left:4%;right:4%;bottom:5%;padding:13px}
+  .answer-row {flex-direction:column}
+  .side {display:flex}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="eyebrow">100 ROOMS • 100 RIDDLES • ONE ESCAPE</div>
+  <h1>RIDDLE REALMS</h1>
+  <p>Every door leads to a new room. Solve its riddle to escape—beat the clock for a bigger score.</p>
+</header>
+
 <main>
-<section class="scene" id="scene"><div class="wall"></div><div class="floor"></div><div class="pillar left"></div><div class="pillar right"></div><div class="orb"></div><div class="portal" id="portal"><div class="handle"></div></div><div class="burst"></div><div class="scene-name" id="roomName">Moonlit Library</div>
-<div class="riddle-box"><div class="label" id="riddleLabel">ROOM 01 • RIDDLE</div><div id="riddle">Loading riddle…</div><div class="answer-row"><input id="answer" autocomplete="off" placeholder="Your answer…" aria-label="Riddle answer"><button id="solve">UNLOCK</button></div></div></section>
+<section class="scene" id="scene">
+  <div class="wall"></div>
+  <div class="floor"></div>
+  <div class="pillar left"></div>
+  <div class="pillar right"></div>
+  <div class="orb"></div>
+  <div class="portal" id="portal"><div class="handle"></div></div>
+  <div class="scene-name" id="roomName">Moonlit Library</div>
+  <div class="riddle-box">
+    <div class="label" id="riddleLabel">ROOM 01 • RIDDLE</div>
+    <div id="riddle">Loading riddle…</div>
+    <div class="answer-row">
+      <input id="answer" autocomplete="off" placeholder="Your answer…" aria-label="Riddle answer">
+      <button id="solve">UNLOCK</button>
+    </div>
+  </div>
+</section>
+
 <aside class="side">
-<section class="card"><h2>RUN STATUS</h2><div class="stat"><span>Level</span><strong id="level">1 / 100</strong></div><div class="stat"><span>Countdown</span><strong id="timer">01:30</strong></div><div class="stat"><span>Total score</span><strong id="score">0</strong></div><div class="stat"><span>Fastest escape</span><strong id="best">—</strong></div><div class="progress"><span id="progress"></span></div><button class="btn" id="hint">Reveal first letter (−100)</button></section>
-<section class="card"><h2>ROOM MESSAGE</h2><div class="message" id="message">Read the riddle. Type the answer. Escape!</div><button class="btn" id="restart">Restart run</button></section>
-<section class="card"><h2>LOCAL TOP SCORES</h2><p style="color:#9eacc5;font-size:.82rem">Saved on this browser/device.</p><ol class="leaderboard" id="leaderboard"><li>Complete a run to rank.</li></ol></section>
-</aside></main>
-<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Room cleared!</h2><p id="modalText"></p><div id="modalExtra"></div><button class="btn gold" id="modalAction">Continue</button></div></div>
+  <section class="card">
+    <h2>RUN STATUS</h2>
+    <div class="stat"><span>Level</span><strong id="level">1 / 100</strong></div>
+    <div class="stat"><span>Countdown</span><strong id="timer">01:30</strong></div>
+    <div class="stat"><span>Total score</span><strong id="score">0</strong></div>
+    <div class="stat"><span>Fastest escape</span><strong id="best">—</strong></div>
+    <div class="progress"><span id="progress"></span></div>
+    <button class="btn" id="hint">Reveal first letter (−100)</button>
+  </section>
+  <section class="card">
+    <h2>ROOM MESSAGE</h2>
+    <div class="message" id="message">Read the riddle. Type the answer. Escape!</div>
+    <button class="btn" id="restart">Restart run</button>
+  </section>
+  <section class="card">
+    <h2>LOCAL TOP SCORES</h2>
+    <p style="color:#9eacc5;font-size:.82rem">Saved on this browser/device.</p>
+    <ol class="leaderboard" id="leaderboard"><li>Complete a run to rank.</li></ol>
+  </section>
+</aside>
+</main>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h2 id="modalTitle">Room cleared!</h2>
+    <p id="modalText"></p>
+    <div id="modalExtra"></div>
+    <button class="btn gold" id="modalAction">Continue</button>
+  </div>
+</div>
+
 <script>
-const riddles=[["What has keys but cannot open locks?", "piano"], ["What gets wetter as it dries?", "towel"], ["What has a face and two hands but no arms or legs?", "clock"], ["What has to be broken before you can use it?", "egg"], ["What has a neck but no head?", "bottle"], ["What can travel around the world while staying in one corner?", "stamp"], ["What has many teeth but cannot bite?", "comb"], ["What goes up but never comes down?", "age"], ["What has one eye but cannot see?", "needle"], ["What has cities but no houses, forests but no trees, and rivers but no water?", "map"], ["What is full of holes but still holds water?", "sponge"], ["What belongs to you but other people use it more?", "name"], ["What has words but never speaks?", "book"], ["What can you catch but not throw?", "cold"], ["What has four legs in the morning, two at noon, and three in the evening?", "human"], ["What runs but never walks, has a bed but never sleeps?", "river"], ["What has a ring but no finger?", "telephone"], ["What can fill a room but takes up no space?", "light"], ["What begins with T, ends with T, and has T inside?", "teapot"], ["What has branches but no fruit, trunk, or leaves?", "bank"], ["What is always in front of you but cannot be seen?", "future"], ["What has 13 hearts but no other organs?", "cards"], ["What has an end but no beginning, a home but no family?", "road"], ["What goes through towns and over hills but never moves?", "road"], ["What has a head and a tail but no body?", "coin"], ["What can be cracked, made, told, and played?", "joke"], ["What has lots of eyes but cannot see?", "potato"], ["What has ears but cannot hear?", "corn"], ["What kind of room has no doors or windows?", "mushroom"], ["What is easy to lift but hard to throw?", "feather"], ["What can you hold without touching it?", "conversation"], ["What has a thumb and four fingers but is not alive?", "glove"], ["What has a bottom at the top?", "leg"], ["What has a spine but no bones?", "book"], ["What is black when clean and white when dirty?", "blackboard"], ["What can you keep after giving it to someone?", "word"], ["What has a tongue but cannot talk?", "shoe"], ["What has a bark but no bite?", "tree"], ["What has a crown but is not a king?", "tooth"], ["What has a bed but never lies down?", "river"], ["What can be seen once in a minute, twice in a moment, and never in a thousand years?", "m"], ["What is so fragile that saying its name breaks it?", "silence"], ["What has a heart that doesn't beat?", "artichoke"], ["What has many needles but does not sew?", "pine"], ["What has a foot but no legs?", "ruler"], ["What can fly without wings and cry without eyes?", "cloud"], ["What goes around the yard but never moves?", "fence"], ["What has four wheels and flies?", "garbage truck"], ["What kind of coat is always wet when you put it on?", "paint"], ["What is bought by the yard and worn by the foot?", "carpet"], ["What has a head, a foot, and four legs?", "bed"], ["What gets bigger the more you take away?", "hole"], ["What has no life but can die?", "battery"], ["What has a mouth but never eats, and a bed but never sleeps?", "river"], ["What is made of water but dies in water?", "ice"], ["What has an eye at the center but cannot see?", "hurricane"], ["What can run but has no legs?", "nose"], ["What has a lot of letters but starts with E?", "envelope"], ["What is always coming but never arrives?", "tomorrow"], ["What is lighter than a feather, yet no one can hold it for long?", "breath"], ["What has one head, one foot, and four legs?", "bed"], ["What has a bark and grows but is not a dog?", "tree"], ["What can you serve but never eat?", "tennis"], ["What has a lock but no door?", "hair"], ["What is at the end of a rainbow?", "w"], ["What can be opened but not closed?", "egg"], ["What is the only thing you can never eat for breakfast?", "lunch"], ["What has a face but no eyes, hands but no fingers?", "clock"], ["What can speak all languages without learning them?", "echo"], ["What is always old and sometimes new, never sad and sometimes blue?", "moon"], ["What has a shell but no body?", "nut"], ["What has a web but is not a spider?", "website"], ["What is the center of gravity?", "v"], ["What can you make that nobody can see?", "noise"], ["What has a tail and flies but is not a bird?", "kite"], ["What can fall but never get hurt?", "rain"], ["What has a lot of keys and space but no room?", "keyboard"], ["What has a head but no brain?", "lettuce"], ["What can be measured but has no length, width, or height?", "temperature"], ["What is always running in a house but never moves?", "water"], ["What has a thousand words but says nothing?", "dictionary"], ["What is orange and sounds like a parrot?", "carrot"], ["What has a neck and two arms but no hands?", "shirt"], ["What can you see in water but never get wet?", "reflection"], ["What has a bottom but no top?", "foot"], ["What is a thing you break by holding it?", "promise"], ["What has a lot of rings but no fingers?", "tree"], ["What can be swallowed but can also swallow you?", "pride"], ["What has a nose but does not smell?", "plane"], ["What is always in a corner but travels around the world?", "stamp"], ["What has no beginning, end, or middle?", "circle"], ["What goes up and down but stays in place?", "stairs"], ["What has a key but no lock, and space but no room?", "keyboard"], ["What is seen in the middle of March and April but not at the beginning or end?", "r"], ["What is the more you share, the less you have?", "secret"], ["What can be long or short, grown or bought, painted or left bare?", "nails"], ["What has a lot of eyes but cannot cry?", "storm"], ["What has one letter and starts and ends with it?", "envelope"], ["What can you hear but not touch or see?", "sound"], ["What is always moving but never leaves its place?", "clock"]];
-const rooms=["Moonlit Library", "Clockwork Hall", "Crystal Observatory", "Forgotten Greenhouse", "Underground Vault", "Storm Tower", "Mirror Gallery", "Desert Temple", "Frozen Archive", "Dragon's Chamber", "Phantom Theater", "Sunken Palace", "Starship Corridor", "Enchanted Workshop", "Shadow Fortress"];
-const palettes=[["#3b557f","#101a30","#a8dcff"],["#725039","#20151b","#ffc879"],["#4b568f","#15152e","#b7a6ff"],["#3c735c","#10261e","#a8ffd0"],["#696b82","#171a2a","#d4e5ff"],["#8b4146","#27131e","#ffb1a4"],["#467b8b","#0d2534","#a4f0ff"],["#94713e","#281c12","#ffd891"],["#57738d","#111d31","#c6e7ff"],["#664a83","#1e1530","#e4b9ff"]];
-const $=id=>document.getElementById(id);
-let level=1,score=0,seconds=90,timerId=null,solved=false,levelStart=0,runStart=Date.now(),hinted=false;
-function normalize(s){return s.toLowerCase().trim().replace(/[^a-z0-9]/g,"").replace(/^(a|an|the)/,"")}
-function roomTime(){return Math.max(25,90-Math.floor((level-1)*.55))}
-function msg(t,c=""){$("message").textContent=t;$("message").className="message "+c}
-function timerDraw(){let m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-function renderBoard(){let data=[];try{data=JSON.parse(localStorage.getItem("riddleRealmScores")||"[]")}catch(e){}$("leaderboard").innerHTML="";if(!data.length){$("leaderboard").innerHTML="<li>Complete a run to rank.</li>";return}data.slice(0,5).forEach(x=>{let li=document.createElement("li");li.textContent=x.name+" · "+x.score+" pts";$("leaderboard").appendChild(li)})}
-function setRoom(){let idx=(level-1)%rooms.length,p=palettes[(level-1)%palettes.length];document.documentElement.style.setProperty("--a",p[0]);document.documentElement.style.setProperty("--b",p[1]);document.documentElement.style.setProperty("--glow",p[2]);$("roomName").textContent=rooms[idx]+" • "+String(level).padStart(2,"0");$("riddleLabel").textContent="ROOM "+String(level).padStart(2,"0")+" / 100 • RIDDLE";$("riddle").textContent=riddles[level-1][0];$("level").textContent=level+" / 100";$("progress").style.width=level+"%";$("portal").classList.remove("open");$("scene").classList.remove("escape");$("answer").value="";$("answer").focus();seconds=roomTime();solved=false;hinted=false;levelStart=Date.now();timerDraw();msg("Solve the riddle to unlock this room.");clearInterval(timerId);timerId=setInterval(()=>{if(solved)return;seconds--;timerDraw();if(seconds<=0){clearInterval(timerId);msg("Time's up! Restart the run and try again.","bad");$("solve").disabled=true}},1000)}
-function showModal(title,text,extra,button,fn){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalExtra").innerHTML=extra||"";$("modalAction").textContent=button;$("modal").classList.add("show");$("modalAction").onclick=fn}
-function closeModal(){$("modal").classList.remove("show")}
-function solve(){if(solved||seconds<=0)return;let answer=normalize($("answer").value),correct=normalize(riddles[level-1][1]);if(answer===correct|| (correct==="m"&&answer==="letterm") || (correct==="w"&&answer==="letterw") || (correct==="r"&&answer==="letterr") || (correct==="v"&&answer==="letterv")){solved=true;clearInterval(timerId);$("solve").disabled=false;let elapsed=(Date.now()-levelStart)/1000,bonus=Math.max(0,Math.floor(seconds*25))+(hinted?0:100);score+=bonus;$("score").textContent=score;$("best").textContent=Math.ceil(elapsed)+"s";$("portal").classList.add("open");$("scene").classList.add("escape");msg("Correct! Door opening… Speed bonus +"+bonus,"good");setTimeout(()=>{if(level===100){completeRun()}else{showModal("ROOM "+level+" ESCAPED!","Correct riddle! You earned "+bonus+" points. The next realm is harder.",'<p>Next: '+rooms[level%rooms.length]+'</p>',"ENTER NEXT ROOM",()=>{level++;closeModal();$("solve").disabled=false;setRoom()})}},900)}else{msg("Not quite—think about the riddle, then try another answer.","bad");$("answer").select()}}
-function completeRun(){let total=Math.floor((Date.now()-runStart)/1000);let name=prompt("100 rooms conquered! Enter a leaderboard name:","Riddle Solver")||"Player";let data=[];try{data=JSON.parse(localStorage.getItem("riddleRealmScores")||"[]")}catch(e){}data.push({name:name.slice(0,18),score,time:total,date:Date.now()});data.sort((a,b)=>b.score-a.score||a.time-b.time);try{localStorage.setItem("riddleRealmScores",JSON.stringify(data.slice(0,10)))}catch(e){}renderBoard();showModal("YOU ESCAPED ALL 100!","Legendary! Final score: "+score+". Total run time: "+Math.floor(total/60)+"m "+total%60+"s.","<p>You escaped the Riddle Realms.</p>","PLAY AGAIN",()=>{level=1;score=0;runStart=Date.now();$("score").textContent=0;closeModal();$("solve").disabled=false;setRoom()})}
-$("solve").onclick=solve;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")solve()});
-$("hint").onclick=()=>{if(solved||seconds<=0)return;hinted=true;score=Math.max(0,score-100);$("score").textContent=score;$("answer").placeholder="Answer begins with: "+riddles[level-1][1][0].toUpperCase();msg("Hint unlocked: first letter is "+riddles[level-1][1][0].toUpperCase()+" (−100 points).")};
-$("restart").onclick=()=>{level=1;score=0;runStart=Date.now();$("score").textContent=0;$("solve").disabled=false;setRoom()};
-renderBoard();setRoom();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/LearnSpark-Next/sw.js")
-      .catch(err => console.log("App caching setup:", err));
+const riddles = [
+["What has keys but cannot open locks?","piano"],
+["What gets wetter as it dries?","towel"],
+["What has a face and two hands but no arms or legs?","clock"],
+["What has to be broken before you can use it?","egg"],
+["What has a neck but no head?","bottle"],
+["What can travel around the world while staying in one corner?","stamp"],
+["What has many teeth but cannot bite?","comb"],
+["What goes up but never comes down?","age"],
+["What has one eye but cannot see?","needle"],
+["What has cities but no houses, forests but no trees, and rivers but no water?","map"],
+["What is full of holes but still holds water?","sponge"],
+["What belongs to you but other people use it more?","name"],
+["What has words but never speaks?","book"],
+["What can you catch but not throw?","cold"],
+["What has four legs in the morning, two at noon, and three in the evening?","human"],
+["What runs but never walks, has a bed but never sleeps?","river"],
+["What has a ring but no finger?","telephone"],
+["What can fill a room but takes up no space?","light"],
+["What begins with T, ends with T, and has T inside?","teapot"],
+["What has branches but no fruit, trunk, or leaves?","bank"],
+["What is always in front of you but cannot be seen?","future"],
+["What has 13 hearts but no other organs?","cards"],
+["What has an end but no beginning, a home but no family?","road"],
+["What goes through towns and over hills but never moves?","road"],
+["What has a head and a tail but no body?","coin"],
+["What can be cracked, made, told, and played?","joke"],
+["What has lots of eyes but cannot see?","potato"],
+["What has ears but cannot hear?","corn"],
+["What kind of room has no doors or windows?","mushroom"],
+["What is easy to lift but hard to throw?","feather"],
+["What can you hold without touching it?","conversation"],
+["What has a thumb and four fingers but is not alive?","glove"],
+["What has a bottom at the top?","leg"],
+["What has a spine but no bones?","book"],
+["What is black when clean and white when dirty?","blackboard"],
+["What can you keep after giving it to someone?","word"],
+["What has a tongue but cannot talk?","shoe"],
+["What has a bark but no bite?","tree"],
+["What has a crown but is not a king?","tooth"],
+["What has a bed but never lies down?","river"],
+["What can be seen once in a minute, twice in a moment, and never in a thousand years?","m"],
+["What is so fragile that saying its name breaks it?","silence"],
+["What has a heart that doesn't beat?","artichoke"],
+["What has many needles but does not sew?","pine"],
+["What has a foot but no legs?","ruler"],
+["What can fly without wings and cry without eyes?","cloud"],
+["What goes around the yard but never moves?","fence"],
+["What has four wheels and flies?","garbage truck"],
+["What kind of coat is always wet when you put it on?","paint"],
+["What is bought by the yard and worn by the foot?","carpet"],
+["What has a head, a foot, and four legs?","bed"],
+["What gets bigger the more you take away?","hole"],
+["What has no life but can die?","battery"],
+["What has a mouth but never eats, and a bed but never sleeps?","river"],
+["What is made of water but dies in water?","ice"],
+["What has an eye at the center but cannot see?","hurricane"],
+["What can run but has no legs?","nose"],
+["What has a lot of letters but starts with E?","envelope"],
+["What is always coming but never arrives?","tomorrow"],
+["What is lighter than a feather, yet no one can hold it for long?","breath"],
+["What has one head, one foot, and four legs?","bed"],
+["What has a bark and grows but is not a dog?","tree"],
+["What can you serve but never eat?","tennis"],
+["What has a lock but no door?","hair"],
+["What is at the end of a rainbow?","w"],
+["What can be opened but not closed?","egg"],
+["What is the only thing you can never eat for breakfast?","lunch"],
+["What has a face but no eyes, hands but no fingers?","clock"],
+["What can speak all languages without learning them?","echo"],
+["What is always old and sometimes new, never sad and sometimes blue?","moon"],
+["What has a shell but no body?","nut"],
+["What has a web but is not a spider?","website"],
+["What is the center of gravity?","v"],
+["What can you make that nobody can see?","noise"],
+["What has a tail and flies but is not a bird?","kite"],
+["What can fall but never get hurt?","rain"],
+["What has a lot of keys and space but no room?","keyboard"],
+["What has a head but no brain?","lettuce"],
+["What can be measured but has no length, width, or height?","temperature"],
+["What is always running in a house but never moves?","water"],
+["What has a thousand words but says nothing?","dictionary"],
+["What is orange and sounds like a parrot?","carrot"],
+["What has a neck and two arms but no hands?","shirt"],
+["What can you see in water but never get wet?","reflection"],
+["What has a bottom but no top?","foot"],
+["What is a thing you break by holding it?","promise"],
+["What has a lot of rings but no fingers?","tree"],
+["What can be swallowed but can also swallow you?","pride"],
+["What has a nose but does not smell?","plane"],
+["What is always in a corner but travels around the world?","stamp"],
+["What has no beginning, end, or middle?","circle"],
+["What goes up and down but stays in place?","stairs"],
+["What has a key but no lock, and space but no room?","keyboard"],
+["What is seen in the middle of March and April but not at the beginning or end?","r"],
+["What is the more you share, the less you have?","secret"],
+["What can be long or short, grown or bought, painted or left bare?","nails"],
+["What has a lot of eyes but cannot cry?","storm"],
+["What has one letter and starts and ends with it?","envelope"],
+["What can you hear but not touch or see?","sound"],
+["What is always moving but never leaves its place?","clock"]
+];
+
+const rooms = [
+"Moonlit Library","Clockwork Hall","Crystal Observatory",
+"Forgotten Greenhouse","Underground Vault","Storm Tower",
+"Mirror Gallery","Desert Temple","Frozen Archive",
+"Dragon's Chamber","Phantom Theater","Sunken Palace",
+"Starship Corridor","Enchanted Workshop","Shadow Fortress"
+];
+
+const palettes = [
+["#3b557f","#101a30","#a8dcff"],
+["#725039","#20151b","#ffc879"],
+["#4b568f","#15152e","#b7a6ff"],
+["#3c735c","#10261e","#a8ffd0"],
+["#696b82","#171a2a","#d4e5ff"],
+["#8b4146","#27131e","#ffb1a4"],
+["#467b8b","#0d2534","#a4f0ff"],
+["#94713e","#281c12","#ffd891"],
+["#57738d","#111d31","#c6e7ff"],
+["#664a83","#1e1530","#e4b9ff"]
+];
+
+const $ = id => document.getElementById(id);
+let level=1,score=0,seconds=90,timerId=null;
+let solved=false,levelStart=0,runStart=Date.now(),hinted=false;
+
+function normalize(s) {
+  return s.toLowerCase().trim().replace(/[^a-z0-9]/g,"").replace(/^(a|an|the)/,"");
+}
+function roomTime() {
+  return Math.max(25,90-Math.floor((level-1)*.55));
+}
+function msg(t,c="") {
+  $("message").textContent=t;
+  $("message").className="message "+c;
+}
+function timerDraw() {
+  let m=Math.floor(seconds/60),s=seconds%60;
+  $("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function renderBoard() {
+  let data=[];
+  try {data=JSON.parse(localStorage.getItem("riddleRealmScores")||"[]")} catch(e){}
+  $("leaderboard").innerHTML="";
+  if(!data.length) {
+    $("leaderboard").innerHTML="<li>Complete a run to rank.</li>";
+    return;
+  }
+  data.slice(0,5).forEach(x=>{
+    let li=document.createElement("li");
+    li.textContent=x.name+" · "+x.score+" pts";
+    $("leaderboard").appendChild(li);
   });
 }
+function setRoom() {
+  let idx=(level-1)%rooms.length;
+  let p=palettes[(level-1)%palettes.length];
+  document.documentElement.style.setProperty("--a",p[0]);
+  document.documentElement.style.setProperty("--b",p[1]);
+  document.documentElement.style.setProperty("--glow",p[2]);
+  $("roomName").textContent=rooms[idx]+" • "+String(level).padStart(2,"0");
+  $("riddleLabel").textContent="ROOM "+String(level).padStart(2,"0")+" / 100 • RIDDLE";
+  $("riddle").textContent=riddles[level-1][0];
+  $("level").textContent=level+" / 100";
+  $("progress").style.width=level+"%";
+  $("portal").classList.remove("open");
+  $("scene").classList.remove("escape");
+  $("answer").value="";
+  $("answer").placeholder="Your answer…";
+  $("solve").disabled=false;
+  seconds=roomTime();
+  solved=false;
+  hinted=false;
+  levelStart=Date.now();
+  timerDraw();
+  msg("Solve the riddle to unlock this room.");
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    if(solved)return;
+    seconds--;
+    timerDraw();
+    if(seconds<=0) {
+      clearInterval(timerId);
+      msg("Time's up! Restart the run and try again.","bad");
+      $("solve").disabled=true;
+    }
+  },1000);
+}
+function showModal(title,text,button,fn) {
+  $("modalTitle").textContent=title;
+  $("modalText").textContent=text;
+  $("modal").classList.add("show");
+  $("modalAction").textContent=button;
+  $("modalAction").onclick=fn;
+}
+function closeModal() {
+  $("modal").classList.remove("show");
+}
+function solve() {
+  if(solved||seconds<=0)return;
+  let answer=normalize($("answer").value);
+  let correct=normalize(riddles[level-1][1]);
+  if(answer===correct ||
+    (correct==="m"&&answer==="letterm") ||
+    (correct==="w"&&answer==="letterw") ||
+    (correct==="r"&&answer==="letterr") ||
+    (correct==="v"&&answer==="letterv")) {
+    solved=true;
+    clearInterval(timerId);
+    let elapsed=(Date.now()-levelStart)/1000;
+    let bonus=Math.max(0,Math.floor(seconds*25))+(hinted?0:100);
+    score+=bonus;
+    $("score").textContent=score;
+    $("best").textContent=Math.ceil(elapsed)+"s";
+    $("portal").classList.add("open");
+    $("scene").classList.add("escape");
+    msg("Correct! Door opening… Speed bonus +"+bonus,"good");
+    setTimeout(()=>{
+      if(level===100) {
+        completeRun();
+      } else {
+        showModal(
+          "ROOM "+level+" ESCAPED!",
+          "Correct riddle! You earned "+bonus+" points. The next realm is harder.",
+          "ENTER NEXT ROOM",
+          ()=>{
+            level++;
+            closeModal();
+            setRoom();
+          }
+        );
+      }
+    },900);
+  } else {
+    msg("Not quite—think about the riddle, then try another answer.","bad");
+    $("answer").select();
+  }
+}
+function completeRun() {
+  let total=Math.floor((Date.now()-runStart)/1000);
+  let name=prompt("100 rooms conquered! Enter a leaderboard name:","Riddle Solver")||"Player";
+  let data=[];
+  try {data=JSON.parse(localStorage.getItem("riddleRealmScores")||"[]")} catch(e){}
+  data.push({name:name.slice(0,18),score,time:total,date:Date.now()});
+  data.sort((a,b)=>b.score-a.score||a.time-b.time);
+  try {localStorage.setItem("riddleRealmScores",JSON.stringify(data.slice(0,10)))} catch(e){}
+  renderBoard();
+  showModal(
+    "YOU ESCAPED ALL 100!",
+    "Legendary! Final score: "+score+". Total run time: "+Math.floor(total/60)+"m "+total%60+"s.",
+    "PLAY AGAIN",
+    ()=>{
+      level=1;
+      score=0;
+      runStart=Date.now();
+      $("score").textContent=0;
+      closeModal();
+      setRoom();
+    }
+  );
+}
+$("solve").onclick=solve;
+$("answer").addEventListener("keydown",e=>{
+  if(e.key==="Enter")solve();
+});
+$("hint").onclick=()=>{
+  if(solved||seconds<=0)return;
+  hinted=true;
+  score=Math.max(0,score-100);
+  $("score").textContent=score;
+  $("answer").placeholder="Answer begins with: "+riddles[level-1][1][0].toUpperCase();
+  msg("Hint unlocked: first letter is "+riddles[level-1][1][0].toUpperCase()+" (−100 points).");
+};
+$("restart").onclick=()=>{
+  level=1;
+  score=0;
+  runStart=Date.now();
+  $("score").textContent=0;
+  setRoom();
+};
+renderBoard();
+setRoom();
 </script>
-</body></html>
+</body>
+</html>
